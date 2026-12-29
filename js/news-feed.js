@@ -28,7 +28,7 @@ let _newsFeedTimeWindow = 24;
 let _newsFeedCategoryFilter = '';
 
 // ── Utilities ──────────────────────────────────────────────────────────
-function dashEsc(s) { return String(s||'').replace(/[&<>"']/g,c=>{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c); }
+function dashEsc(s) { return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c)); }
 
 // ── Load / Persist ─────────────────────────────────────────────────────
 function newsFeedLoadSettings() {
