@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>News Feed — Portfolio</title>
+<link rel="stylesheet" href="public/styles.css">
+<style>
+  :root {
+    --ff-display: 'Inter', system-ui, sans-serif;
+    --ff-mono: 'JetBrains Mono', 'SF Mono', monospace;
+    --ff-body: 'Inter', system-ui, sans-serif;
+    --t1: #f1f5f9;
+    --t2: #cbd5e1;
+    --t3: #94a3b8;
+    --teal: #5eead4;
+    --border: rgba(148,163,184,0.15);
+    --surf-1: rgba(15,23,42,0.6);
+    --r-sm: 6px;
+    --r: 8px;
+    --red: #f43f5e;
+    --amber: #f59e0b;
+    --green: #22c55e;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:var(--ff-body); background:#07080C; color:var(--t1);
+    height:100vh; overflow:hidden; display:flex; flex-direction:column;
+  }
+  .app-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 20px; border-bottom:1px solid var(--border);
+  }
+  .app-title { font-family:var(--ff-display); font-size:1.1rem; font-weight:800; letter-spacing:0.02em; }
+  .app-title .hl { color:var(--teal); }
+</style>
+</head>
+<body>
+<div class="app-header">
+  <div class="app-title"><span class="hl">Portfolio</span> News Feed</div>
+  <button class="news-feed-refresh-btn" onclick="fetchDailyNews(true)">↻ Refresh</button>
+</div>
+
+<div class="news-feed-root">
+  <div class="news-feed-layout">
+    <div class="news-feed-panel saved-panel">
+      <div class="news-feed-saved-title">Saved</div>
+      <div class="news-feed-saved-list" id="newsFeedSavedList">
+        <div class="news-feed-saved-empty">Star articles to save them here.</div>
+      </div>
+      <div style="margin-top:0.75rem;">
+        <div class="news-feed-quick-link-title">Quick Links</div>
+        <div id="newsFeedQuickLinks"></div>
+        <div class="news-feed-quick-link-add">
+          <input class="form-input" id="quickLinkInput" placeholder="URL…" style="font-size:0.65rem;padding:3px 6px;">
+          <button class="btn btn-secondary" onclick="addQuickLink()" style="font-size:0.65rem;padding:3px 8px;">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-feed-panel" style="overflow:hidden;">
+      <div class="news-feed-head">
+        <div class="news-feed-title">Headlines</div>
+      </div>
+      <div class="news-feed-feed" id="newsFeedFeed">
+        <div class="news-feed-loading">Loading news…</div>
+      </div>
+    </div>
+
+    <div class="news-feed-panel quick-links-panel">
+      <div class="news-feed-head">
+        <div class="news-feed-title">Filters</div>
+      </div>
+      <div id="newsFeedLens" class="news-feed-lens" style="flex-direction:column;align-items:stretch;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="newsFeedSettingsDrawer" class="news-feed-settings-drawer"></div>
+<div id="newsFeedCustomModal" class="news-feed-modal-overlay" style="display:none"></div>
+
+<script src="js/news-feed.js"></script>
+</body>
+</html>

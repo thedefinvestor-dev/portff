@@ -1,0 +1,9 @@
+{
+  "name": "portf",
+  "version": "1.0.0",
+  "description": "Portfolio news feed — RSS aggregator with Telegram, newsletters, and AI relevance ranking",
+  "private": true,
+  "scripts": {
+    "dev": "node api/news.js"
+  }
+}
